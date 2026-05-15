@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘의 급식 - 자운고등학교</title>
+    <!-- 폰트: 현대적이고 깔끔한 느낌의 Pretendard -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="styles.css">
+    <!-- 아이콘: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Flatpickr (달력 라이브러리) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/ko.js"></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container glass-panel">
+        <header>
+            <div class="school-label">
+                <i class="ph ph-graduation-cap"></i>
+                <span>자운고등학교</span>
+            </div>
+            <h1>오늘의 급식</h1>
+            <div class="date-selector">
+                <button id="prev-btn" class="icon-btn" aria-label="이전 날짜"><i class="ph ph-caret-left"></i></button>
+                <input type="text" id="date-picker" class="date-picker-input" readonly placeholder="날짜 선택">
+                <button id="next-btn" class="icon-btn" aria-label="다음 날짜"><i class="ph ph-caret-right"></i></button>
+            </div>
+            <div class="action-buttons">
+                <button id="today-btn" class="text-btn">오늘로 돌아가기</button>
+                <button id="allergy-info-btn" class="text-btn outline-btn"><i class="ph ph-info"></i> 알레르기 정보</button>
+            </div>
+        </header>
+
+        <section id="meal-container" class="meal-container">
+            <!-- 급식 정보가 자바스크립트를 통해 여기에 렌더링됩니다 -->
+            <div class="loading-state">
+                <i class="ph ph-spinner-gap spinner"></i>
+                <p>급식 정보를 불러오는 중입니다...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+
+    <!-- 알레르기 정보 모달 -->
+    <div id="allergy-modal" class="modal-container-wrap">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>알레르기 유발 식품 정보</h2>
+                <button id="close-modal-btn" class="icon-btn"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <ul class="allergy-list">
+                    <li><span class="allergy-badge">1</span> 난류</li>
+                    <li><span class="allergy-badge">2</span> 우유</li>
+                    <li><span class="allergy-badge">3</span> 메밀</li>
+                    <li><span class="allergy-badge">4</span> 땅콩</li>
+                    <li><span class="allergy-badge">5</span> 대두</li>
+                    <li><span class="allergy-badge">6</span> 밀</li>
+                    <li><span class="allergy-badge">7</span> 고등어</li>
+                    <li><span class="allergy-badge">8</span> 게</li>
+                    <li><span class="allergy-badge">9</span> 새우</li>
+                    <li><span class="allergy-badge">10</span> 돼지고기</li>
+                    <li><span class="allergy-badge">11</span> 복숭아</li>
+                    <li><span class="allergy-badge">12</span> 토마토</li>
+                    <li><span class="allergy-badge">13</span> 아황산염</li>
+                    <li><span class="allergy-badge">14</span> 호두</li>
+                    <li><span class="allergy-badge">15</span> 닭고기</li>
+                    <li><span class="allergy-badge">16</span> 쇠고기</li>
+                    <li><span class="allergy-badge">17</span> 오징어</li>
+                    <li><span class="allergy-badge">18</span> 조개류(굴, 전복, 홍합 포함)</li>
+                    <li><span class="allergy-badge">19</span> 잣</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
